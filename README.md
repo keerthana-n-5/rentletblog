@@ -2,21 +2,42 @@
 
 A secure PHP and MySQL-based blog application that allows users to register, log in, and manage blog posts with role-based access control.
 
-## Features
+---
 
-- User Registration and Login
-- Secure Password Hashing
+# 🚀 Task 4 – Security Enhancements
+
+## Features Implemented
+
+- User Registration and Login Authentication
+- Secure Password Hashing using `password_hash()`
+- Password Verification using `password_verify()`
 - Role-Based Access Control (Admin, Editor, User)
-- Create, Read, Update and Delete (CRUD) Blog Posts
-- Search Posts
-- Pagination
+- Manage Users Module (Admin Only)
 - My Account Management
-- Manage Users (Admin Only)
 - Server-Side Form Validation
 - SQL Injection Protection using Prepared Statements
-- Responsive User Interface using Bootstrap
+- Session-Based Authentication
+- Secure CRUD Operations
 
-## Technologies Used
+---
+
+# 🚀 Task 5 – Final Project Integration
+
+## Features Implemented
+
+- Integrated all previously developed modules into a single application
+- Tested CRUD operations (Create, Read, Update, Delete)
+- Verified User Authentication and Authorization
+- Tested Search and Pagination functionality
+- Improved UI consistency using Bootstrap
+- Fixed application bugs and enhanced stability
+- Added project documentation (README)
+- Managed project using Git & GitHub
+- Finalized the complete RentLet Blog application
+
+---
+
+# 🛠 Technologies Used
 
 - PHP
 - MySQL
@@ -24,11 +45,14 @@ A secure PHP and MySQL-based blog application that allows users to register, log
 - CSS3
 - Bootstrap 5
 - XAMPP
-- Git & GitHub
+- Git
+- GitHub
 
-## Project Structure
+---
 
-```
+# 📁 Project Structure
+
+```text
 rentletblog/
 │── account.php
 │── auth.php
@@ -38,6 +62,7 @@ rentletblog/
 │── database.sql
 │── delete.php
 │── edit.php
+│── fevicon-t.png
 │── index.php
 │── login.php
 │── logout.php
@@ -48,35 +73,45 @@ rentletblog/
 │── README.md
 ```
 
-## Installation
+---
 
-1. Clone the repository
+# ⚙ Installation
+
+### 1. Clone Repository
 
 ```bash
 git clone https://github.com/keerthana-n-5/rentletblog.git
 ```
 
-2. Copy the project into the XAMPP `htdocs` folder.
+### 2. Copy the project into
 
-3. Start Apache and MySQL using XAMPP.
+```
+C:\xampp\htdocs\
+```
 
-4. Open phpMyAdmin.
+### 3. Start Apache and MySQL using XAMPP.
 
-5. Create a database named:
+### 4. Open phpMyAdmin and create a database named:
 
 ```
 blog
 ```
 
-6. Import the `database.sql` file.
+### 5. Import
 
-7. Open the project in your browser:
+```
+database.sql
+```
+
+### 6. Run the project
 
 ```
 http://localhost/rentletblog/login.php
 ```
 
-## Default Demo Accounts
+---
+
+# 👥 Default Demo Accounts
 
 | Username | Role |
 |----------|------|
@@ -87,32 +122,44 @@ http://localhost/rentletblog/login.php
 | user2 | User |
 | user3 | User |
 
-> Update the passwords as required after importing the database.
+> Update the passwords if required after importing the database.
 
-## Security Features
+---
 
-- Password Hashing using `password_hash()`
-- Password Verification using `password_verify()`
+# 🔒 Security Features
+
+- Password Hashing
+- Password Verification
 - Prepared Statements (MySQLi)
-- Session-Based Authentication
-- Role-Based Authorization
-- Server-Side Input Validation
-
-## Learning Outcomes
-
-This project helped me understand:
-
-- PHP Authentication
-- CRUD Operations
-- MySQL Database Design
+- SQL Injection Protection
+- Server-Side Validation
 - Session Management
-- Role-Based Access Control
-- Secure Coding Practices
-- Git and GitHub Version Control
+- Role-Based Authorization
 
-## Author
+---
+
+# 🎯 Learning Outcomes
+
+This project helped me improve my skills in:
+
+- PHP Programming
+- MySQL Database Management
+- CRUD Operations
+- Authentication & Authorization
+- Role-Based Access Control
+- Secure Web Development
+- Bootstrap UI Design
+- Git & GitHub Version Control
+- Full Stack Web Development
+
+---
+
+# 👩‍💻 Author
 
 **Keerthana N**
 
 GitHub: https://github.com/keerthana-n-5
-=====
+
+---
+
+⭐ **Developed as part of the Web Development Internship at ApexPlanet Software Pvt. Ltd.**
