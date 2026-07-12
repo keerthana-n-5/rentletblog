@@ -7,7 +7,8 @@ if (session_status() == PHP_SESSION_NONE) {
 <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
     <div class="container">
 
-        <a class="navbar-brand" href="index.php">
+        <a class="navbar-brand d-flex align-items-center" href="index.php">
+            <img src="fevicon-t.png" alt="Logo" width="40" height="40" class="me-2">
             <strong>RentLet Blog</strong>
         </a>
 

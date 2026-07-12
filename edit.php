@@ -22,7 +22,8 @@ if ($_SESSION['role'] != "admin" && $_SESSION['user_id'] != $post['user_id']) {
     die("Access Denied!");
 }
 
-$error = "";
+$err = "";
+$ok = "";
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
@@ -31,115 +32,82 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     if ($title == "" || $content == "") {
 
-        $error = "All fields are required.";
+        $err = "Title & Content required";
 
     } else {
 
         $up = $conn->prepare("UPDATE posts SET title=?, content=? WHERE id=?");
         $up->bind_param("ssi", $title, $content, $id);
 
-        if ($up->execute()) {
-            header("Location: index.php");
-            exit;
-        } else {
-            $error = "Unable to update post.";
-        }
+        $up->execute();
+
+        $ok = "Post updated.";
+
+        $post['title'] = $title;
+        $post['content'] = $content;
     }
 }
+
+include 'header.php';
 ?>
 
-<!DOCTYPE html>
-<html>
+<div class="row justify-content-center">
+    <div class="col-lg-7">
 
-<head>
+        <div class="card mb-4">
 
-<meta charset="utf-8">
+            <div class="card-body">
 
-<title>Edit Post</title>
+                <h3 class="mb-3">Edit Post</h3>
 
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+                <?php if ($err): ?>
+                    <div class="alert alert-danger"><?php echo $err; ?></div>
+                <?php endif; ?>
 
-</head>
+                <?php if ($ok): ?>
+                    <div class="alert alert-success"><?php echo $ok; ?></div>
+                <?php endif; ?>
 
-<body>
+                <form method="POST">
 
-<?php include 'navbar.php'; ?>
+                    <div class="mb-3">
+                        <label class="form-label">Title</label>
 
-<div class="container mt-4">
+                        <input
+                            name="title"
+                            class="form-control"
+                            value="<?php echo htmlspecialchars($post['title']); ?>"
+                            required>
 
-<div class="card">
+                    </div>
 
-<div class="card-header bg-warning">
+                    <div class="mb-3">
 
-<h3>Edit Post</h3>
+                        <label class="form-label">Content</label>
 
+                        <textarea
+                            name="content"
+                            rows="6"
+                            class="form-control"
+                            required><?php echo htmlspecialchars($post['content']); ?></textarea>
+
+                    </div>
+
+                    <button class="btn btn-primary btn-rounded">
+                        Save
+                    </button>
+
+                    <a href="index.php" class="btn btn-outline-secondary btn-rounded">
+                        Cancel
+                    </a>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
 </div>
 
-<div class="card-body">
-
-<?php if($error!=""){ ?>
-
-<div class="alert alert-danger">
-
-<?php echo $error; ?>
-
-</div>
-
-<?php } ?>
-
-<form method="POST">
-
-<div class="mb-3">
-
-<label class="form-label">Title</label>
-
-<input
-type="text"
-name="title"
-class="form-control"
-value="<?php echo htmlspecialchars($post['title']); ?>"
-required>
-
-</div>
-
-<div class="mb-3">
-
-<label class="form-label">Content</label>
-
-<textarea
-name="content"
-rows="8"
-class="form-control"
-required><?php echo htmlspecialchars($post['content']); ?></textarea>
-
-</div>
-
-<button
-type="submit"
-class="btn btn-warning">
-
-Update Post
-
-</button>
-
-<a
-href="index.php"
-class="btn btn-secondary">
-
-Cancel
-
-</a>
-
-</form>
-
-</div>
-
-</div>
-
-</div>
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-</body>
-
-</html>
+<?php include 'footer.php'; ?>S
